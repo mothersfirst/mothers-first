@@ -1,5 +1,5 @@
 {
-  "version": "0.4 (11 Dec 2026, draft for doctor review)",
+  "version": "0.5 (12 Dec 2026, draft for doctor review)",
   "note": "Mothers First screens and guides; it never diagnoses. A gynaecologist and a psychologist must approve these rules before any public use.",
   "bodyCheck": {
     "red": [
@@ -110,5 +110,6 @@
       "sleep": "Under 4 hours of sleep a night for 3 nights: suggest asking family to take a night feed",
       "fast": "Resting pulse above 100 for 3 days: body check; chest pain, breathlessness or fainting: call 108"
     }
-  }
+  },
+  "help": "Help numbers appear when something is wrong: 108 (ambulance), 112 (emergency), Tele-MANAS 14416 (mental health, free, 24x7). The app does not route mothers into government schemes."
 }
