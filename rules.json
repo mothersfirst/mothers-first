@@ -1,5 +1,5 @@
 {
-  "version": "0.3 (11 Dec 2026, draft for doctor review)",
+  "version": "0.4 (11 Dec 2026, draft for doctor review)",
   "note": "Mothers First screens and guides; it never diagnoses. A gynaecologist and a psychologist must approve these rules before any public use.",
   "bodyCheck": {
     "red": [
@@ -100,5 +100,15 @@
     "sent": "Random code, date, week after birth, delivery type, mood, sleep hours, 2-week check result (green/amber/high), language",
     "never": "Name, phone, notes, feelings, individual answers, location",
     "stop": "Switch off any time in Me"
+  },
+  "watch": {
+    "status": "Demo in the web app; real reading needs the phone app",
+    "sources": "Apple Health (iPhone) and Health Connect (Android), so most watches and bands work",
+    "reads": "Sleep, resting heart rate, heart rate variability, blood oxygen, steps, skin temperature",
+    "alerts": {
+      "fever": "Resting pulse 10+ above her normal for 2 days and skin temperature up: suggest a body check",
+      "sleep": "Under 4 hours of sleep a night for 3 nights: suggest asking family to take a night feed",
+      "fast": "Resting pulse above 100 for 3 days: body check; chest pain, breathlessness or fainting: call 108"
+    }
   }
 }

@@ -436,7 +436,7 @@ rep("""        ${tips.length ? `<section class="card"><h2 class="h-m">${t('res_w
 
 # ---------------------------------------------------------------- New code, strings and boot
 parts = ROOT / 'parts'
-new_code = '\n'.join((parts / f).read_text() for f in ['core.js', 'screens.js', 'strings.js', 'v2.js', 'strings2.js', 'v3.js', 'strings3.js'])
+new_code = '\n'.join((parts / f).read_text() for f in ['core.js', 'screens.js', 'strings.js', 'v2.js', 'strings2.js', 'v3.js', 'strings3.js', 'v4.js', 'strings4.js'])
 rep("/* ---------- Boot ---------- */", new_code + "\n/* ---------- Boot ---------- */")
 rep("""  host = $('#host'); phone = $('#phone'); layer = $('#layer'); tabbarEl = $('#tabbar');
   S = freshState();""", """  host = $('#host'); phone = $('#phone'); layer = $('#layer'); tabbarEl = $('#tabbar');
