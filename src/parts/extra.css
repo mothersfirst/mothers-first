@@ -1,0 +1,28 @@
+/* ===== Real-app additions ===== */
+a.li,a.big-call,a.btn,a.tile{text-decoration:none}
+a.li{color:var(--ink)}
+a.tile{display:inline-flex;align-items:center;justify-content:center}
+.demo-bar{display:flex;align-items:center;gap:10px;margin-top:12px;padding:10px 10px 10px 14px;border-radius:18px;background:var(--ink);color:#fff;font:600 14px/1.35 var(--sans)}
+.demo-bar .btn{min-height:38px;padding:8px 14px;font-size:14px}
+.ck-box{flex:none;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:9px;border:2px solid rgba(108,35,35,.35);background:#fff;color:#fff}
+.ck-box.on{background:var(--green);border-color:var(--green)}
+.ck-btn{appearance:none;border:0;background:none;padding:4px;margin:-4px;cursor:pointer}
+.starter .st-row{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:10px 14px;border:0;border-radius:16px;background:#fff;color:var(--ink);font:600 16px/1.3 var(--sans);text-align:left}
+.starter .st-row.done{background:rgba(255,255,255,.14);color:#fff}
+.starter .st-row.done .ck-box{border-color:#fff}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--blush);border-radius:16px;padding:12px 14px}
+.stat b{display:block;font:400 28px/1.1 var(--serif);color:var(--ink)}
+.stat span{display:block;font-size:13px;line-height:1.3;color:var(--ink-2);margin-top:4px}
+sup.src{font:700 10px/1 var(--sans);color:var(--ink-2);vertical-align:super;margin-left:1px}
+ul.rl{margin:10px 0 0;padding-left:20px;font-size:15px;line-height:1.45}
+ul.rl li{margin:6px 0}
+ol.srcs{margin:10px 0 0;padding-left:28px;font-size:13.5px;line-height:1.4}
+ol.srcs li{margin:6px 0}
+ol.srcs a{color:var(--ink);text-decoration:underline;text-underline-offset:2px;word-break:break-word}
+.faces .face-btn[aria-pressed="true"]{outline:3px solid var(--ink);outline-offset:2px;border-radius:18px}
+.st.none{background:rgba(108,35,35,.08);color:var(--ink-2)}
+img.thumb{display:block}
+.li .badge{margin-right:4px}
+html[lang=hi] .demo-bar{font-size:15px}
+@media print{body *{visibility:hidden}.report,.report *{visibility:visible}.report{position:absolute;left:0;top:0;width:100%}}

@@ -1,0 +1,94 @@
+{
+  "version": "0.2 (10 Dec 2026, draft for doctor review)",
+  "note": "Mothers First screens and guides; it never diagnoses. A gynaecologist and a psychologist must approve these rules before any public use.",
+  "bodyCheck": {
+    "red": [
+      "Soaking a pad in an hour or less, or clots as big as an egg",
+      "Chest pain, or hard to breathe / out of breath at rest",
+      "One leg (especially the calf) painful, red, warm or swollen",
+      "A bad headache that will not go away together with blurred vision, spots or flashing lights",
+      "Blood pressure 160/110 or higher",
+      "Blood pressure 140/90 or higher with a bad headache, vision changes, chest pain or breathlessness",
+      "A bulge near the belly button or scar that is very painful or hard, does not go back in, or comes with vomiting"
+    ],
+    "amberToday": [
+      "Temperature 38 °C or higher, or feeling hot and shivery",
+      "C-section scar red, hot, swollen, opening or leaking",
+      "A red, hard or painful area on a breast",
+      "Bad-smelling discharge",
+      "Blood pressure 140/90 or higher with no other warning sign",
+      "A bad headache without vision changes",
+      "Answer \"Not sure\" to any Red-level question"
+    ],
+    "amberWeek": [
+      "A bulge near the belly button or scar (not severe)",
+      "Tummy gap of 3 fingers, or 2 fingers after week 8",
+      "From week 6: leaking urine, or heaviness / dragging down below",
+      "Extremely tired, dizzy, very pale or breathless on stairs (possible anaemia)"
+    ],
+    "green": [
+      "None of the above"
+    ],
+    "measurementChecks": {
+      "temperatureC": [
+        35,
+        42
+      ],
+      "systolic": [
+        70,
+        250
+      ],
+      "diastolic": [
+        40,
+        150
+      ],
+      "weightKg": [
+        30,
+        200
+      ]
+    }
+  },
+  "moodCheck": {
+    "scale": "10 questions about the past 7 days, each scored 0 to 3 (total 0 to 30), modelled on the EPDS",
+    "green": "0 to 9: doing well; next check in 2 weeks",
+    "amber": "10 to 12: things feel heavy; support options and a re-check in 1 week",
+    "high": "13 or more: suggest talking to a counsellor this week; Recovery Score capped at 69",
+    "selfHarm": "Any answer other than \"Never\" to question 10 (or \"Yes\" to the safety question in the body check): crisis screen with Tele-MANAS 14416 and 112; the Recovery Score is paused",
+    "dailyMood": "4 or more low days in a row: suggest a mood check"
+  },
+  "recoveryScore": {
+    "parts": "Mind 30 · Body 35 · Rest 15 · Nutrition 10 · Movement 10",
+    "mind": "60% from the latest mood check (within 4 weeks), 40% from the last 7 daily moods (Great 100, Okay 75, Low 45, Very low 20, Overwhelmed 10)",
+    "body": "Weekly body check 20 points (worst open finding: Green 100%, Amber this week 65%, Amber today 45%, Red 15%) + readings 15 points (resting pulse, blood oxygen, blood pressure). With no readings the body check counts for all 35",
+    "rest": "Sleep (tracker, hand entry or check-ins) against first-time mothers at the same week after birth: week 1 4.4 h, weeks 2-7 6.7 h, weeks 8-13 7.3 h, later 7.5 h (SLEEP 2025; eBioMedicine 2025). At or above 100%, within 1 h 80%, within 2 h 60%, lower 40%, under 3 h 25%",
+    "nutrition": "70% days with 5+ of the 7 ICMR-NIN food groups ticked, 30% days with the water goal (9 glasses) met, last 7 days",
+    "movement": "Before doctor clearance: 60% days with pelvic floor exercises + 40% days with an easy walk. After clearance: 25% pelvic floor days + 60% active minutes against 120 min/week (first 12 weeks, CSEP) or 150 min/week (WHO 2020) + 15% strength days against 2",
+    "missingParts": "Until a part has data, the score is worked out from the parts tracked so far",
+    "caps": "Open Red finding: maximum 39. Open Amber finding or mood check 13+: maximum 69. Self-harm answer: score paused"
+  },
+  "readings": {
+    "restingPulse": "Compared with her own pre-pregnancy level: expected about 3.3 bpm lower, lowest at week 7, back by about 26 weeks (eBioMedicine 2025). 100+ for 3 days: Amber today",
+    "oxygen": "95%+ normal, 94% a little low, below 94% needs a check, 90% or less urgent",
+    "bloodPressure": "Under 130/80 normal, 130-139/80-89 a little high, 140/90+ Amber today, 160/110+ Red (ACOG)",
+    "steps": "Shown, not scored",
+    "hrv": "Shown, not scored"
+  },
+  "nourish": {
+    "energy": "2130 kcal + 600 (breastfeeding, 0-6 months) or + 520 (7-12 months)",
+    "protein": "45.7 g + 16.9 g or + 13.2 g",
+    "split": "carbohydrate 50-55%, protein 10-15%, fat 20-30%; cereals 45% or less",
+    "groups": "My Plate for the Day (2000 kcal) scaled to her energy",
+    "water": "9 glasses of 250 ml (EFSA: 2.7 L total water a day when breastfeeding)",
+    "sources": "ICMR-NIN 2020 and 2024; EFSA 2010"
+  },
+  "rebuild": {
+    "time": "Free time = 24 h - sleep - work and travel (work days) - chores - baby care - 1.5 h",
+    "cap": "Daily exercise cap: 20 min (before clearance), 40 min (cleared, first 12 weeks), 45 min (after 12 weeks)",
+    "order": "Pelvic floor (no extra time) > strength on 2-3 days, days off first > stretching > walking with the rest",
+    "sources": "WHO 2020; CSEP postpartum guideline; ACOG CO 804; NICE NG210"
+  },
+  "family": {
+    "messages": "Red, Amber today, Amber this week, low mood, night feed, meal: one short sentence each, no scores or answers",
+    "sending": "Opened in WhatsApp or SMS for the mother to send; nothing is sent automatically"
+  }
+}
