@@ -10,12 +10,14 @@
  *     (You type your own password if asked. Never share it.)
  *  5. Open "Execution log": it shows the link to share, the edit link and the responses sheet.
  *  6. Open the share link on your phone and check every page once.
+ *  It also makes a second, small form for the app's anonymous mood data, with a "Weekly summary" tab.
+ *  The log line "MOOD DATA FOR THE APP" holds the address and field numbers the app needs.
  *  The script also makes a "Dashboard" tab in the responses sheet: live headline numbers and charts for the judges.
  */
 var SPEC = {
  "title": "Mothers First · Survey on mothers' health after childbirth (anonymous) / Mothers First · प्रसव के बाद माँ की सेहत पर सर्वे (गुमनाम)",
  "intro": "Mothers First is a student research and innovation project that supports mothers in the year after giving birth. This survey asks about your own health and care after delivery, so that our app answers real needs. Who can take part: women aged 18 or older who gave birth in the last 5 years. Time: about 8 minutes. It is ANONYMOUS: we do not ask your name, phone number or email, and you do not need to sign in. Taking part is voluntary, you can stop at any time, and most questions are optional. We report only totals and percentages, and we delete the raw answers when the project ends. This is not a medical test, and we cannot give medical advice.\n\nMothers First छात्रों का एक रिसर्च और इनोवेशन प्रोजेक्ट है, जो प्रसव के बाद के साल में माँओं की मदद करता है। यह सर्वे प्रसव के बाद आपकी अपनी सेहत और देखभाल के बारे में है, ताकि हमारा ऐप असली ज़रूरतें पूरी करे। कौन भाग ले सकता है: 18 साल या उससे ज़्यादा उम्र की महिलाएँ, जिनका प्रसव पिछले 5 सालों में हुआ हो। समय: लगभग 8 मिनट। यह गुमनाम है: हम आपका नाम, फ़ोन नंबर या ईमेल नहीं पूछते, और साइन-इन की ज़रूरत नहीं है। भाग लेना आपकी मर्ज़ी है, आप कभी भी रुक सकती हैं, और ज़्यादातर सवाल ज़रूरी नहीं हैं। हम सिर्फ़ कुल संख्या और प्रतिशत बताएँगे, और प्रोजेक्ट ख़त्म होने पर जवाब मिटा देंगे। यह कोई मेडिकल जाँच नहीं है, और हम मेडिकल सलाह नहीं दे सकते।",
- "thanks": "Thank you for helping mothers. If you or someone you know is struggling, call Tele-MANAS on 14416 (free, 24x7). In an emergency, call 112.\n\nमदद के लिए धन्यवाद। अगर आप या आपकी कोई जान-पहचान वाली परेशान है, तो टेली-मानस 14416 पर कॉल करें (मुफ़्त, 24x7)। इमरजेंसी में 112 पर कॉल करें।",
+ "thanks": "Thank you for helping mothers! Your thank-you code is MFTHANKS40. Enter it in the Mothers First app (Me → Survey) for 40% off your first 3 months of Premium. If you or someone you know is struggling, call Tele-MANAS on 14416 (free, 24x7). In an emergency, call 112.\n\nमाँओं की मदद के लिए धन्यवाद! आपका धन्यवाद कोड MFTHANKS40 है। Mothers First ऐप में (Me → सर्वे) डालें और प्रीमियम के पहले 3 महीनों पर 40% छूट पाएँ। अगर आप या आपकी कोई जान-पहचान वाली परेशान है, तो टेली-मानस 14416 पर कॉल करें (मुफ़्त, 24x7)। इमरजेंसी में 112 पर कॉल करें।",
  "sections": [
   {
    "key": "A",
@@ -1511,6 +1513,82 @@ function createMothersFirstSurvey() {
   Logger.log('EDIT THE FORM: ' + form.getEditUrl());
   Logger.log('RESPONSES SHEET: ' + sheetUrl);
   Logger.log('Questions created: ' + form.getItems().length + ' items');
+
+  // The second, small form: where the app sends anonymous mood data (only from mothers who switch it on)
+  try { createMothersFirstMoodData(); } catch (e) { Logger.log('Mood data form not made: ' + e); }
+}
+
+/* ---------------- Anonymous mood data from the app ----------------
+ * The app posts one row per day (and per 2-week mood check) for mothers who turn on
+ * "Share my mood anonymously". No name, phone, notes or answers: only the fields below. */
+var MOOD_FIELDS = [
+  ['id', 'Random code (not a name)'], ['date', 'Date'], ['week', 'Week after birth'], ['type', 'Record type'],
+  ['mood', 'Mood (great / okay / low / verylow / over)'], ['sleep', 'Sleep (hours)'], ['band', 'Mood check result (green / amber / high)'],
+  ['del', 'Delivery (Normal / C-section)'], ['lang', 'App language'], ['v', 'App version']
+];
+function createMothersFirstMoodData() {
+  var form = FormApp.create('Mothers First · Anonymous mood data from the app');
+  form.setDescription('Filled in by the Mothers First app, not by people. Only mothers who turn on "Share my mood anonymously" send data. '
+    + 'Each row is one day or one 2-week mood check: a random code, the date, the week after birth, the mood and sleep. No name, phone, notes or answers.')
+      .setConfirmationMessage('Thank you.').setProgressBar(false).setShowLinkToRespondAgain(false);
+  try { form.setCollectEmail(false); } catch (e) { /* not needed */ }
+  try { form.setEmailCollectionType(FormApp.EmailCollectionType.DO_NOT_COLLECT); } catch (e) { /* older accounts */ }
+  try { form.setRequireLogin(false); } catch (e) { /* personal accounts never require it */ }
+  try { form.setLimitOneResponsePerUser(false); } catch (e) { /* default */ }
+  var items = MOOD_FIELDS.map(function (f) { return form.addTextItem().setTitle(f[1]); });
+  try { if (form.setPublished) form.setPublished(true); } catch (e) { Logger.log('Publish the mood data form from its Publish button: ' + e); }
+  try { form.setAcceptingResponses(true); } catch (e) { /* already open */ }
+
+  // The app needs each question's entry number: read them from a pre-filled link
+  var r = form.createResponse();
+  items.forEach(function (it, i) { r.withItemResponse(it.createResponse('F' + i)); });
+  var pre = r.toPrefilledUrl(), ids = {};
+  MOOD_FIELDS.forEach(function (f, i) { var m = pre.match(new RegExp('(entry\\.\\d+)=F' + i + '(&|$)')); if (m) ids[f[0]] = m[1]; });
+
+  var sheetUrl = '(link a sheet from the Responses tab)';
+  try {
+    var ss = SpreadsheetApp.create('Mothers First mood data (anonymous)');
+    form.setDestination(FormApp.DestinationType.SPREADSHEET, ss.getId());
+    sheetUrl = ss.getUrl();
+    try { buildMoodSummary(SpreadsheetApp.openById(ss.getId())); } catch (e) { Logger.log('Weekly summary not made: ' + e); }
+  } catch (e) { Logger.log('Could not create the mood data sheet: ' + e); }
+
+  var post = form.getPublishedUrl().replace(/\/viewform.*$/, '/formResponse');
+  Logger.log('MOOD DATA SHEET: ' + sheetUrl);
+  Logger.log('MOOD DATA FOR THE APP: ' + JSON.stringify({ url: post, f: ids }));
+}
+
+function buildMoodSummary(ss) {
+  SpreadsheetApp.flush();
+  var resp = ss.getSheets().filter(function (sh) { try { return !!sh.getFormUrl(); } catch (e) { return false; } })[0] || ss.getSheets()[0];
+  var R = "'" + resp.getName().replace(/'/g, "''") + "'!";
+  var col = function (c) { return R + c + '2:' + c + '5000'; };
+  var sh = ss.getSheetByName('Weekly summary') || ss.insertSheet('Weekly summary');
+  sh.clear(); sh.setHiddenGridlines(true);
+  sh.getRange('A1').setValue('Mothers First · Mood by week after birth (live, anonymous)').setFontSize(16).setFontWeight('bold').setFontColor('#6C2323');
+  sh.getRange('A2').setValue('Mothers sharing:'); sh.getRange('B2').setFormula('=COUNTUNIQUE(' + col('B') + ')');
+  sh.getRange('C2').setValue('Records:'); sh.getRange('D2').setFormula('=COUNTA(' + col('B') + ')');
+  sh.getRange(4, 1, 1, 7).setValues([['Week after birth', 'Daily moods', 'Low or worse', '% low or worse', 'Average sleep (h)', 'Mood checks', 'Amber or high']])
+    .setFontWeight('bold').setBackground('#F3D9D6').setFontColor('#6C2323');
+  for (var w = 1; w <= 52; w++) {
+    var row = 4 + w, wk = '(TO_TEXT(' + col('D') + ')="' + w + '")', day = '(' + col('E') + '="Daily mood")', chk = '(' + col('E') + '="2-week mood check")';
+    var F = col('F'), G = col('G');
+    sh.getRange(row, 1).setValue(w);
+    sh.getRange(row, 2).setFormula('=SUMPRODUCT(' + wk + '*' + day + ')');
+    sh.getRange(row, 3).setFormula('=SUMPRODUCT(' + wk + '*' + day + '*((' + F + '="low")+(' + F + '="verylow")+(' + F + '="over")))');
+    sh.getRange(row, 4).setFormula('=IF(B' + row + '=0,"–",C' + row + '/B' + row + ')').setNumberFormat('0%');
+    sh.getRange(row, 5).setFormula('=IFERROR(SUMPRODUCT(' + wk + '*' + day + '*(' + G + '<>"")*IFERROR(VALUE(TO_TEXT(' + G + ')),0))/SUMPRODUCT(' + wk + '*' + day + '*(' + G + '<>"")),"–")').setNumberFormat('0.0');
+    sh.getRange(row, 6).setFormula('=SUMPRODUCT(' + wk + '*' + chk + ')');
+    sh.getRange(row, 7).setFormula('=SUMPRODUCT(' + wk + '*' + chk + '*(' + col('H') + '<>"green"))');
+  }
+  sh.setColumnWidth(1, 150);
+  try {
+    var ch = sh.newChart().asColumnChart().addRange(sh.getRange('A4:A20')).addRange(sh.getRange('D4:D20'))
+      .setOption('title', '% of days logged as Low or worse, by week after birth').setOption('colors', ['#A0304A']).setOption('legend', { position: 'none' })
+      .setPosition(4, 9, 0, 0).build();
+    sh.insertChart(ch);
+  } catch (e) { Logger.log('Chart not made: ' + e); }
+  ss.setActiveSheet(sh);
 }
 
 function addQuestion(form, q) {

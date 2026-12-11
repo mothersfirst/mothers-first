@@ -1,5 +1,5 @@
 {
-  "version": "0.2 (10 Dec 2026, draft for doctor review)",
+  "version": "0.3 (11 Dec 2026, draft for doctor review)",
   "note": "Mothers First screens and guides; it never diagnoses. A gynaecologist and a psychologist must approve these rules before any public use.",
   "bodyCheck": {
     "red": [
@@ -90,5 +90,15 @@
   "family": {
     "messages": "Red, Amber today, Amber this week, low mood, night feed, meal: one short sentence each, no scores or answers",
     "sending": "Opened in WhatsApp or SMS for the mother to send; nothing is sent automatically"
+  },
+  "moodDiary": {
+    "pdf": "Made on the phone from her own entries; she chooses to download or share it",
+    "includes": "Daily mood, sleep, feelings; 2-week check score, result and whether the safety question was answered above \"never\"; her notes only if she ticks the box"
+  },
+  "research": {
+    "optIn": "Off by default; she turns it on after reading what is sent",
+    "sent": "Random code, date, week after birth, delivery type, mood, sleep hours, 2-week check result (green/amber/high), language",
+    "never": "Name, phone, notes, feelings, individual answers, location",
+    "stop": "Switch off any time in Me"
   }
 }
